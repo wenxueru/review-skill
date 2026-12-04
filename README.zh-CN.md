@@ -1,8 +1,28 @@
 # Review Skill
 
-[English](README.md)
-
 用于审查、改进和验证 Git 仓库未提交改动的 Codex Skill，适合在交接或提交前做一次收尾。
+
+[示例](#示例) · [安装](#安装) · [使用](#使用) · [English](README.md)
+
+![$review 命令与带有验证标记的代码差异](assets/review-hero-editorial.jpg)
+
+## 示例
+
+发票汇总重复计算了合计金额。可以让 Review 聚焦这个改动。
+
+```text
+$review 简化发票汇总，保持现有输出。
+```
+
+示例改动只计算一次合计金额，两个字段共用。
+
+```diff
+-    return {"total": sum(amounts), "paid": sum(amounts) >= due}
++    total = sum(amounts)
++    return {"total": total, "paid": total >= due}
+```
+
+验证合计低于、等于和高于应付金额时，汇总金额和付款状态都符合预期。
 
 ## 安装
 
@@ -37,7 +57,7 @@ $review 只审查，重点看 API 兼容性。
 - **测试与文档。** 合并重复用例，保留覆盖不同场景的测试，让文档和最终代码一致。
 - **文件与项目记忆。** 清理确认可丢弃的临时文件，检查 Git 忽略规则，并凝练已有的项目笔记。
 
-内置复用、简洁、效率和抽象层级四项简化审查。各项可以并行，由主 Agent 处理交叉问题、应用修正并验证。 [Claude Code `/simplify` 参考](https://code.claude.com/docs/en/commands#all-commands)
+内置复用、简洁、效率和抽象层级四项简化审查。各项可以并行，由主 Agent 处理交叉问题、应用修正并验证。 [审查流程图](assets/review-workflow.svg) · [Claude Code `/simplify` 参考](https://code.claude.com/docs/en/commands#all-commands)
 
 ## 许可证
 

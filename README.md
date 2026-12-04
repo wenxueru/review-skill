@@ -1,8 +1,28 @@
 # Review Skill
 
-[简体中文](README.zh-CN.md)
-
 A Codex skill for reviewing, improving, and verifying uncommitted changes in a Git repository. Use it before handing off work or preparing a commit.
+
+[Example](#example) · [Install](#install) · [Usage](#use) · [简体中文](README.zh-CN.md)
+
+![The $review command next to an illustrated code diff with a checkmark](assets/review-hero-editorial.jpg)
+
+## Example
+
+An invoice summary computes the same total twice. Give Review a focused request.
+
+```text
+$review Simplify the invoice summary and keep its output unchanged.
+```
+
+In this example, the revised code uses one calculation for both fields.
+
+```diff
+-    return {"total": sum(amounts), "paid": sum(amounts) >= due}
++    total = sum(amounts)
++    return {"total": total, "paid": total >= due}
+```
+
+Verify the reported total and paid status when the total is below, equal to, and above the amount due.
 
 ## Install
 
@@ -37,7 +57,7 @@ $review Review only. Focus on API compatibility.
 - **Tests and docs.** Merge redundant cases, preserve distinct coverage, and align instructions with the final code.
 - **Files and project notes.** Remove confirmed temporary artifacts, check ignore rules, and condense existing project notes.
 
-Four built-in cleanup passes cover reuse, simplicity, efficiency, and abstraction. They can run in parallel, with the main agent resolving overlaps, applying fixes, and verifying the result. [Claude Code `/simplify` reference](https://code.claude.com/docs/en/commands#all-commands)
+Four built-in cleanup passes cover reuse, simplicity, efficiency, and abstraction. They can run in parallel, with the main agent resolving overlaps, applying fixes, and verifying the result. [Workflow diagram](assets/review-workflow.svg) · [Claude Code `/simplify` reference](https://code.claude.com/docs/en/commands#all-commands)
 
 ## License
 
