@@ -10,12 +10,14 @@ Review and apply changes by default. Return findings when asked for a review onl
 
 ## Scope and parallel review
 
-1. Check repository instructions, Git status, and staged and unstaged diffs. Inspect relevant untracked files. Use the full uncommitted change set by default and preserve unrelated work.
-2. For substantial changes, assign independent passes to subagents when available. Give reviewers the same change set so they can assess it from their assigned angle. Ask for the location, impact, and smallest useful fix. Review directly when the diff is small or subagents are unavailable.
+1. Read the repository instructions and establish the review target. Default to all uncommitted changes, including staged and unstaged diffs and relevant untracked files. Honor any specified path or comparison range and preserve unrelated work.
+2. For substantial changes, delegate independent risk areas or simplification passes when subagents are available. Give reviewers the same scope and ask them for findings and evidence. Lead the initial review directly for small diffs or when subagents are unavailable.
 
 ## Correctness
 
-Follow changed code through its normal entry points. Check contracts and failure paths, and fix confirmed bugs and regressions within scope.
+1. Follow changed code through its normal entry points. Base the review on the risks in the diff. Trace interface changes to existing callers, data changes to older records, and state transitions through failure, retries, and concurrency as relevant.
+2. For each candidate, record where it occurs, what triggers it, and what breaks. Trace the actual code path or run a focused reproduction to confirm that the change introduces or exposes the issue. For consequential findings, have someone other than the finder recheck the evidence when possible.
+3. Merge findings with the same root cause and rank them by impact. Apply confirmed fixes within scope when making changes. Report material open questions separately.
 
 ## Simplify
 
@@ -26,7 +28,7 @@ Review the changes from four angles. Split these passes among subagents when run
 - **Efficiency.** Look for repeated reads, calculations, or allocations and updates that do no work. Fix concrete waste in the changed paths, especially code that runs often.
 - **Abstraction.** Put each responsibility in the component that owns it. Keep dependencies explicit, reduce shared mutable state, and expose only what callers need.
 
-The main agent checks the findings against the code, resolves conflicts, and applies the smallest useful improvements. Preserve behavior and interfaces during refactors. Give any agents making edits disjoint files.
+The main agent reconciles overlapping or conflicting suggestions and applies the smallest useful improvements. Preserve behavior and interfaces during refactors. Give any agents making edits disjoint files.
 
 ## Finish the change
 
@@ -38,4 +40,4 @@ The main agent checks the findings against the code, resolves conflicts, and app
 ## Verify and report
 
 - Review the final diff and Git status. Run the smallest checks that cover the changed behavior, docs, or packaging. Expand verification if the changes cross shared interfaces.
-- Summarize applied fixes, validation, and any remaining concrete issue. Stage, commit, or push only when requested.
+- State the scope and lead with the most consequential findings. Give their locations and distinguish applied fixes from remaining issues. Summarize the checks run and any material gaps. Stage, commit, or push only when requested.

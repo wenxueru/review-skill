@@ -53,7 +53,7 @@ $review Review only. Focus on API compatibility.
 
 ## What it checks
 
-- **Correctness and structure.** Fix confirmed regressions, simplify code, and remove dead code.
+- **Correctness and structure.** Follow affected code paths, verify consequential findings, and fix confirmed regressions. Merge findings with the same cause and report them by impact.
 - **Tests and docs.** Merge redundant cases, preserve distinct coverage, and align instructions with the final code.
 - **Files and project notes.** Remove confirmed temporary artifacts, check ignore rules, and condense existing project notes.
 
