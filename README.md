@@ -8,7 +8,7 @@ A Codex skill for reviewing, improving, and verifying uncommitted changes in a G
 
 ## Example
 
-An invoice summary computes the same total twice. Give Review a focused request.
+An invoice summary sums the same list of amounts twice. Give Review a focused request.
 
 ```text
 $review Simplify the invoice summary and keep its output unchanged.
@@ -43,9 +43,9 @@ Open the Git repository you want to review in Codex and enter the skill name.
 $review
 ```
 
-By default, it reviews staged and unstaged changes and relevant untracked files, then applies fixes and runs focused checks. Staging, commits, and pushes require an explicit request.
+By default, it reviews all uncommitted changes and relevant untracked files, applies fixes, and verifies the result. Local-only files can be untracked with their matching ignore rules staged and their working copies kept. Other staging, commits, and pushes require an explicit request.
 
-Specify a narrower scope or ask for review only in the same prompt.
+Specify a narrower scope or ask for a read-only review in the same prompt.
 
 ```text
 $review Review only. Focus on API compatibility.
@@ -53,11 +53,13 @@ $review Review only. Focus on API compatibility.
 
 ## What it checks
 
-- **Correctness and structure.** Follow affected code paths, verify consequential findings, and fix confirmed regressions. Merge findings with the same cause and report them by impact.
+- **Correctness and structure.** Check whether the whole change delivers the intended behavior and preserves existing contracts. Verify findings, fix confirmed issues, and refactor around clear responsibilities.
 - **Tests and docs.** Merge redundant cases, preserve distinct coverage, and align instructions with the final code.
 - **Files and project notes.** Remove confirmed temporary artifacts, check ignore rules, and condense existing project notes.
 
-Four built-in cleanup passes cover reuse, simplicity, efficiency, and abstraction. They can run in parallel, with the main agent resolving overlaps, applying fixes, and verifying the result. [Workflow diagram](assets/review-workflow.svg) · [Claude Code `/simplify` reference](https://code.claude.com/docs/en/commands#all-commands)
+Independent checks can run in parallel. The main agent combines the findings, applies fixes, and verifies the result. [Workflow diagram](assets/review-workflow.svg)
+
+The workflow draws on Claude Code's parallel cleanup passes and deeper local correctness review. [`/simplify`](https://code.claude.com/docs/en/commands#all-commands) · [`/code-review max`](https://code.claude.com/docs/en/code-review-local#tune-effort-and-arguments)
 
 ## License
 

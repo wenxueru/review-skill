@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="352" viewBox="0 0 1200 352" role="img" aria-labelledby="title description">
   <title id="title">Review Skill workflow</title>
-  <desc id="description">An uncommitted Git diff goes through four review passes and becomes a verified change.</desc>
+  <desc id="description">Review, simplify, refactor, and clean up uncommitted changes, then verify the final diff.</desc>
   <defs>
     <linearGradient id="background" x2="1" y2="1">
       <stop stop-color="#111c31"/>
@@ -55,10 +55,10 @@
       <rect x="609" y="222" width="126" height="48" rx="9"/>
     </g>
     <g fill="#d9e7ff" text-anchor="middle" font-size="16" font-weight="600">
-      <text x="527" y="187">Reuse</text>
-      <text x="672" y="187">Simplicity</text>
-      <text x="527" y="252">Efficiency</text>
-      <text x="672" y="252">Abstraction</text>
+      <text x="527" y="187">Correctness</text>
+      <text x="672" y="187">Simplify</text>
+      <text x="527" y="252">Refactor</text>
+      <text x="672" y="252">Cleanup</text>
     </g>
 
     <rect x="865" y="85" width="272" height="190" rx="16" fill="#0f192a" stroke="#456087"/>

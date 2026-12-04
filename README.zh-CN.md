@@ -8,7 +8,7 @@
 
 ## 示例
 
-发票汇总重复计算了合计金额。可以让 Review 聚焦这个改动。
+发票汇总对同一份金额列表求和两次。可以让 Review 聚焦这个改动。
 
 ```text
 $review 简化发票汇总，保持现有输出。
@@ -43,9 +43,9 @@ cp SKILL.md "$review_skill_dir/SKILL.md"
 $review
 ```
 
-默认检查已暂存、未暂存和相关的未跟踪改动，应用修正并运行相关检查。暂存、提交和推送由你明确发起。
+默认检查全部未提交改动和相关的未跟踪文件，应用修正并验证结果。确认只应留在本地的文件可以取消跟踪，同步暂存对应的忽略规则，并保留本地副本。其他改动的暂存，以及提交和推送，由你明确发起。
 
-也可以在提示词里指定审查范围和处理方式。
+可以在提示词里缩小审查范围，或要求只读审查。
 
 ```text
 $review 只审查，重点看 API 兼容性。
@@ -53,11 +53,13 @@ $review 只审查，重点看 API 兼容性。
 
 ## 审查内容
 
-- **正确性与结构。** 追踪受影响的代码路径，复核重要发现，修复已确认的回归。按根因合并问题，再按影响汇报。
+- **正确性与结构。** 判断整组改动能否实现预期行为并遵守现有契约。核实发现，修复确认的问题，按职责重构代码。
 - **测试与文档。** 合并重复用例，保留覆盖不同场景的测试，让文档和最终代码一致。
 - **文件与项目记忆。** 清理确认可丢弃的临时文件，检查 Git 忽略规则，并凝练已有的项目笔记。
 
-内置复用、简洁、效率和抽象层级四项简化审查。各项可以并行，由主 Agent 处理交叉问题、应用修正并验证。 [审查流程图](assets/review-workflow.svg) · [Claude Code `/simplify` 参考](https://code.claude.com/docs/en/commands#all-commands)
+独立检查可以并行，由主 Agent 汇总发现、应用修正并验证。 [审查流程图](assets/review-workflow.svg)
+
+工作流借鉴 Claude Code 的并行简化和深入正确性审查。 [`/simplify`](https://code.claude.com/docs/en/commands#all-commands) · [`/code-review max`](https://code.claude.com/docs/en/code-review-local#tune-effort-and-arguments)
 
 ## 许可证
 
