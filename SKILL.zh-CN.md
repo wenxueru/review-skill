@@ -1,6 +1,7 @@
 ---
 name: review
 description: 审查、改进并验证仓库中的未提交改动，适合交接或提交前的收尾检查。
+license: Apache-2.0
 ---
 
 # Review Skill

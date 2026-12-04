@@ -6,15 +6,14 @@ A Codex skill for reviewing, improving, and verifying uncommitted changes in a G
 
 ## Install
 
-From a checkout of this repository, copy [`SKILL.md`](SKILL.md) into your Codex skills directory.
+Run these commands from the repository root. For Simplified Chinese, use `SKILL.zh-CN.md` as the source in the last command. [English instructions](SKILL.md) · [Simplified Chinese instructions](SKILL.zh-CN.md)
 
 ```sh
 review_skill_dir="${CODEX_HOME:-$HOME/.codex}/skills/review"
 mkdir -p "$review_skill_dir"
+cp LICENSE NOTICE "$review_skill_dir/"
 cp SKILL.md "$review_skill_dir/SKILL.md"
 ```
-
-For [Simplified Chinese instructions](SKILL.zh-CN.md), use `SKILL.zh-CN.md` as the source in the copy command. Both versions install as `SKILL.md` and use the name `$review`.
 
 ## Use
 
@@ -42,4 +41,4 @@ Four built-in cleanup passes cover reuse, simplicity, efficiency, and abstractio
 
 ## License
 
-[MIT](LICENSE)
+[Apache License 2.0](LICENSE) · [Copyright notice](NOTICE)

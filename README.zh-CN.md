@@ -6,15 +6,14 @@
 
 ## 安装
 
-在本项目目录下，把 [`SKILL.md`](SKILL.md) 复制到 Codex 的 Skill 目录。
+在仓库根目录运行以下命令。安装中文版时，把最后一条命令的源文件改为 `SKILL.zh-CN.md`。 [英文指令](SKILL.md) · [简体中文指令](SKILL.zh-CN.md)
 
 ```sh
 review_skill_dir="${CODEX_HOME:-$HOME/.codex}/skills/review"
 mkdir -p "$review_skill_dir"
+cp LICENSE NOTICE "$review_skill_dir/"
 cp SKILL.md "$review_skill_dir/SKILL.md"
 ```
-
-如需使用[简体中文 Skill 指令](SKILL.zh-CN.md)，把复制命令的源文件改为 `SKILL.zh-CN.md`。两版安装后的文件名均为 `SKILL.md`，都用 `$review` 调用。
 
 ## 使用
 
@@ -42,4 +41,4 @@ $review 只审查，重点看 API 兼容性。
 
 ## 许可证
 
-[MIT](LICENSE)
+[Apache License 2.0](LICENSE) · [版权署名](NOTICE)

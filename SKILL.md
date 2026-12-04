@@ -1,6 +1,7 @@
 ---
 name: review
 description: Review, improve, and verify a repository's uncommitted changes. Use for a cleanup and correctness pass before handing off or committing work.
+license: Apache-2.0
 ---
 
 # Review Skill
