@@ -29,6 +29,7 @@ Use a code trace or focused reproduction to tie each finding to the change. Reco
 ## Clean up the repository
 
 - **Rewrite docs for people.** Organize affected sections around what readers need to know or do. Use short paragraphs, lists, or examples, and retain caveats that affect usage or decisions. Align the docs with the final code.
+- **Tidy project caches and scratch space.** Check what takes up space in `.cache/` and similar directories stored inside the worktree, including ignored files. Remove confirmed obsolete scripts, intermediate results, and duplicates. Keep active work and results worth reusing. Group retained scratch files by purpose in the existing layout after checking references. Use project-scoped cleanup commands for tool-managed caches.
 - **Clean up files and Git tracking.** Remove disposable drafts and artifacts. Add narrow ignore rules for confirmed local-only files in scope. If tracked, untrack with `git rm --cached` and stage the matching ignore rule with the removal. Keep the working copy and preserve existing staged edits. Flag uncertain ownership or index changes that cannot be made together safely.
 - **Condense project memory.** Update existing notes with durable decisions, user preferences, and verified operational details. Remove superseded facts and one-off logs.
 

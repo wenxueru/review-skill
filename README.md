@@ -55,7 +55,7 @@ $review Review only. Focus on API compatibility.
 
 - **Correctness and structure.** Check whether the whole change delivers the intended behavior and preserves existing contracts. Verify findings, fix confirmed issues, and refactor around clear responsibilities.
 - **Tests and docs.** Merge redundant cases, preserve distinct coverage, and align instructions with the final code.
-- **Files and project notes.** Remove confirmed temporary artifacts, check ignore rules, and condense existing project notes.
+- **Files and project notes.** Tidy project caches and scratch files, check Git ignore rules, and condense existing project notes.
 
 Independent checks can run in parallel. The main agent combines the findings, applies fixes, and verifies the result. [Workflow diagram](assets/review-workflow.svg)
 
