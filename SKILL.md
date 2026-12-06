@@ -22,6 +22,7 @@ Use a code trace or focused reproduction to tie each finding to the change. Reco
 
 ## Simplify and refactor
 
+- **Prefer mature libraries.** Start with the standard library and existing dependencies for new code and replacements. Adopt a maintained library when it preserves behavior, supports the project's environments, and reduces maintenance. In the default review, look across the codebase for replacements and report worthwhile candidates beyond the diff. Apply replacements within the edit scope.
 - **Simplify the whole diff.** Reuse existing code where contracts match. Cut dead code, redundant state, and needless wrappers. Simplify data flow and eliminate concrete inefficiencies.
 - **Refactor for high cohesion and low coupling.** Split, merge, or move modules, classes, and functions around clear responsibilities. Narrow internal interfaces, make dependencies explicit, and move needless globals into their owning scope. Preserve behavior and caller contracts.
 - **Avoid speculative defensive code and low-value tests.** Cut redundant guards and validation, and hashes or snapshots without a concrete purpose. Keep checks required by real contracts or invariants. Delete obsolete tests and tests that merely mirror implementation details. Merge duplicates, preserve distinct coverage, and add tests only for concrete regression gaps.

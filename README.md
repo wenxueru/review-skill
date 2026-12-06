@@ -54,6 +54,7 @@ $review Review only. Focus on API compatibility.
 ## What it checks
 
 - **Correctness and structure.** Check whether the whole change delivers the intended behavior and preserves existing contracts. Verify findings, fix confirmed issues, and refactor around clear responsibilities.
+- **Library reuse.** Prefer the standard library and mature dependencies. In a default review, look across the codebase for replacements.
 - **Tests and docs.** Merge redundant cases, preserve distinct coverage, and align instructions with the final code.
 - **Files and project notes.** Tidy project caches and scratch files, check Git ignore rules, and condense existing project notes.
 
